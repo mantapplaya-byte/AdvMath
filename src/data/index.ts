@@ -31,6 +31,12 @@ export const TOPICS: Topic[] = [
     icon: t`\dfrac{dy}{dx}`,
     blurb: 'Linear, tepat & Bernoulli',
   },
+  {
+    id:'imran',
+    name: 'Imran testing',
+    icon: t`\dfrac{dy}{dx}`,
+    blurb: 'bayangkan kau ada mak',
+  },
 ];
 
 export const CUSTOM_TOPIC: Topic = {
