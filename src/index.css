@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pen: "Caveat", "Comic Sans MS", cursive;
+
+  --color-paper: #f7f5ef;
+  --color-ink: #0f172a;
+  --color-pen: #d42a2a;
+
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans text-ink antialiased;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-attachment: fixed;
+}
+
+/* Exam-paper ruled card */
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(15, 23, 42, 0.06) 31px,
+    rgba(15, 23, 42, 0.06) 32px
+  );
+}
+
+/* KaTeX tweaks */
+.katex {
+  font-size: 1.1em;
+  line-height: 1.25;
+}
+.katex-display {
+  margin: 0.25em 0;
+}
+.tex-tile .katex {
+  font-size: 1.05em;
+}
+.tex-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* Hand-drawn pen tick underline */
+.pen-underline {
+  background-image: linear-gradient(transparent 62%, rgba(212, 42, 42, 0.18) 62%);
+}
+
+input[type="text"] {
+  -webkit-appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
